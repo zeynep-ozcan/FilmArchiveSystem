@@ -1,0 +1,60 @@
+@model IEnumerable<Movie>
+
+@{
+    ViewData["Title"] = "Film Arşivi";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0">@ViewData["Title"]</h1>
+    <a asp-action="Create" class="btn btn-primary">Yeni Film Ekle</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Henüz kayıtlı film yok. İlk filmi ekleyin.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Afiş</th>
+                    <th>@Html.DisplayNameFor(model => model.Title)</th>
+                    <th>@Html.DisplayNameFor(model => model.Genre)</th>
+                    <th>@Html.DisplayNameFor(model => model.Director)</th>
+                    <th>@Html.DisplayNameFor(model => model.ReleaseYear)</th>
+                    <th>@Html.DisplayNameFor(model => model.Rating)</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td style="width: 70px;">
+                            @if (!string.IsNullOrEmpty(item.PosterUrl))
+                            {
+                                <img src="@item.PosterUrl" alt="@item.Title" class="img-thumbnail" style="height: 80px; object-fit: cover;" />
+                            }
+                            else
+                            {
+                                <span class="text-muted small">—</span>
+                            }
+                        </td>
+                        <td>@item.Title</td>
+                        <td>@item.Genre</td>
+                        <td>@item.Director</td>
+                        <td>@item.ReleaseYear</td>
+                        <td>@item.Rating.ToString("0.0")</td>
+                        <td class="text-nowrap">
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Detay</a>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Düzenle</a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Sil</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

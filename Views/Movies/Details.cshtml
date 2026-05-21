@@ -1,0 +1,40 @@
+@model Movie
+
+@{
+    ViewData["Title"] = "Film Detayı";
+}
+
+<h1>@ViewData["Title"]</h1>
+<hr />
+
+<div class="row">
+    @if (!string.IsNullOrEmpty(Model.PosterUrl))
+    {
+        <div class="col-md-3 mb-3">
+            <img src="@Model.PosterUrl" alt="@Model.Title" class="img-fluid rounded shadow" />
+        </div>
+    }
+    <div class="col-md-9">
+        <dl class="row">
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Title)</dt>
+            <dd class="col-sm-9">@Model.Title</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Genre)</dt>
+            <dd class="col-sm-9">@Model.Genre</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Director)</dt>
+            <dd class="col-sm-9">@Model.Director</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.ReleaseYear)</dt>
+            <dd class="col-sm-9">@Model.ReleaseYear</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Rating)</dt>
+            <dd class="col-sm-9">@Model.Rating / 10</dd>
+        </dl>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Düzenle</a>
+    <a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>
+</div>
